@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    container_name: rtc-postgres
+    environment:
+      POSTGRES_DB: reeltocart
+      POSTGRES_USER: reeltocart
+      POSTGRES_PASSWORD: reeltocart
+    ports:
+      - "5432:5432"
+    volumes:
+      - rtc_pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: rtc-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  rtc_pg_data:
